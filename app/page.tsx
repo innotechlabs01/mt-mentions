@@ -112,12 +112,17 @@ const structuredData = {
     "Capsule Filling",
     "Blister Packaging"
   ],
-  makesOffer: [
-    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom Formulation Development" } },
-    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Contract Manufacturing" } },
-    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Retail-Ready Packaging" } },
-    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Global Ingredient Sourcing" } }
-  ]
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "US"
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: "hello@mtwhitelabelllc.com",
+    url: "https://mtwhitelabelllc.com"
+  },
+  sameAs: []
 };
 
 export default function Home() {
