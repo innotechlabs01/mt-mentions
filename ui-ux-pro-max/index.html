@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TransactFlow — Real-Time Transaction Monitoring & Analytics</title>
+  <meta name="description" content="Monitor, analyze, and reconcile every transaction in real time. Real-time dashboards, fraud detection, auto-reconciliation, and instant alerts for payment teams." />
+  <meta name="keywords" content="transaction monitoring, payment analytics, fraud detection, reconciliation, real-time payments, fintech" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="TransactFlow" />
+  <link rel="canonical" href="https://transactflow.io/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TransactFlow — Real-Time Transaction Monitoring & Analytics" />
+  <meta property="og:description" content="Monitor, analyze, and reconcile every transaction in real time. Get instant visibility into your payment flow." />
+  <meta property="og:url" content="https://transactflow.io/" />
+  <meta property="og:site_name" content="TransactFlow" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TransactFlow — Real-Time Transaction Monitoring" />
+  <meta name="twitter:description" content="Monitor, analyze, and reconcile every transaction in real time." />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TransactFlow",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Real-time transaction monitoring and analytics platform for payment teams.",
+    "offers": {
+      "@type": "AggregateOffer",
+      "lowPrice": "0",
+      "highPrice": "199",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "TransactFlow"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#0a0b0e;
+      --surface:#121318;
+      --surface2:#1a1b22;
+      --border:#22242d;
+      --text:#e4e5ea;
+      --text2:#888b9e;
+      --accent:#6c5ce7;
+      --accent2:#00cec9;
+      --green:#00b894;
+      --red:#ff6b6b;
+      --radius:12px;
+      --radius-sm:8px;
+    }
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Inter',-apple-system,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+    /* Nav */
+    nav{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:16px 24px;max-width:1200px;margin:0 auto;
+      position:sticky;top:0;z-index:100;
+      background:rgba(10,11,14,.8);backdrop-filter:blur(16px);
+    }
+    .logo{font-size:1.4rem;font-weight:800;letter-spacing:-.5px}
+    .logo span{color:var(--accent)}
+    .nav-links{display:flex;gap:32px;list-style:none;align-items:center}
+    .nav-links a{color:var(--text2);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s}
+    .nav-links a:hover{color:var(--text)}
+    .nav-cta{
+      padding:10px 24px;background:var(--accent);color:#fff;border-radius:var(--radius-sm);
+      text-decoration:none;font-size:.875rem;font-weight:600;transition:opacity .2s
+    }
+    .nav-cta:hover{opacity:.85}
+    .hamburger{display:none;background:none;border:none;color:var(--text);cursor:pointer;font-size:1.5rem;padding:4px;z-index:110}
+    .mobile-overlay{
+      display:none;position:fixed;inset:0;background:rgba(10,11,14,.97);
+      z-index:105;flex-direction:column;align-items:center;justify-content:center;gap:24px
+    }
+    .mobile-overlay a{color:var(--text);text-decoration:none;font-size:1.2rem;font-weight:600}
+
+    /* Hero */
+    .hero{
+      padding:100px 24px 80px;text-align:center;position:relative;overflow:hidden
+    }
+    .hero::before{
+      content:'';position:absolute;top:-50%;left:50%;translate:-50% 0;
+      width:800px;height:800px;background:radial-gradient(circle,rgba(108,92,231,.12) 0%,transparent 70%);
+      pointer-events:none
+    }
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 16px;border:1px solid var(--border);border-radius:100px;
+      font-size:.8rem;color:var(--text2);margin-bottom:24px
+    }
+    .hero-badge span{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+    .hero h1{
+      font-size:3.5rem;font-weight:800;letter-spacing:-1.5px;line-height:1.1;
+      max-width:720px;margin:0 auto 16px
+    }
+    .hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .hero p{
+      font-size:1.15rem;color:var(--text2);max-width:560px;margin:0 auto 40px
+    }
+    .hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+    .btn-primary{
+      padding:14px 32px;background:var(--accent);color:#fff;border-radius:var(--radius-sm);
+      text-decoration:none;font-weight:600;font-size:.95rem;transition:all .2s;display:inline-block
+    }
+    .btn-primary:hover{opacity:.85;translate:0 -2px}
+    .btn-secondary{
+      padding:14px 32px;border:1px solid var(--border);color:var(--text);border-radius:var(--radius-sm);
+      text-decoration:none;font-weight:600;font-size:.95rem;transition:all .2s;display:inline-block
+    }
+    .btn-secondary:hover{background:var(--surface);translate:0 -2px}
+
+    /* Ticker */
+    .ticker{
+      margin:48px auto 0;max-width:620px;
+      background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+      padding:16px 20px;text-align:left;overflow:hidden
+    }
+    .ticker-label{
+      font-size:.7rem;text-transform:uppercase;letter-spacing:1px;
+      color:var(--text2);margin-bottom:8px;display:flex;align-items:center;gap:8px
+    }
+    .ticker-label span{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block}
+    .ticker-row{
+      display:flex;gap:24px;animation:scroll 20s linear infinite;white-space:nowrap;width:max-content
+    }
+    .ticker-item{
+      display:inline-flex;align-items:center;gap:12px;
+      font-size:.85rem;color:var(--text);font-weight:500
+    }
+    .ticker-item .amount.up{color:var(--green)}
+    .ticker-item .amount.down{color:var(--red)}
+    .ticker-item .ref{color:var(--text2);font-weight:400;font-size:.8rem}
+    @keyframes scroll{0%{translate:0}100%{translate:-50% 0}}
+
+    /* Metrics */
+    .metrics{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+      background:var(--border);border-radius:var(--radius);overflow:hidden;
+      margin:0 auto;max-width:900px;
+    }
+    .metric-box{
+      background:var(--surface);padding:28px 20px;text-align:center
+    }
+    .metric-box .number{font-size:1.6rem;font-weight:800;letter-spacing:-.5px}
+    .metric-box .label{font-size:.8rem;color:var(--text2);margin-top:4px}
+
+    /* Sections general */
+    .section{padding:100px 24px}
+    .section-label{
+      display:inline-block;font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;
+      color:var(--accent);font-weight:600;margin-bottom:12px
+    }
+    .section h2{
+      font-size:2.4rem;font-weight:800;letter-spacing:-1px;margin-bottom:16px
+    }
+    .section-lead{
+      color:var(--text2);max-width:520px;font-size:1.05rem;margin-bottom:48px
+    }
+
+    /* Features */
+    .features-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:20px
+    }
+    .feature-card{
+      background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+      padding:32px 28px;transition:all .3s
+    }
+    .feature-card:hover{border-color:var(--accent);translate:0 -4px}
+    .feature-icon{
+      width:44px;height:44px;border-radius:10px;
+      background:rgba(108,92,231,.15);display:flex;align-items:center;justify-content:center;
+      font-size:1.2rem;margin-bottom:16px
+    }
+    .feature-card h3{font-size:1.05rem;margin-bottom:8px}
+    .feature-card p{font-size:.88rem;color:var(--text2);line-height:1.65}
+
+    /* How it works */
+    .steps-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:32px;counter-reset:step
+    }
+    .step-card{
+      text-align:center;padding:40px 24px;position:relative
+    }
+    .step-card::before{
+      counter-increment:step;content:counter(step);
+      width:48px;height:48px;border-radius:50%;background:rgba(108,92,231,.15);
+      color:var(--accent);display:flex;align-items:center;justify-content:center;
+      font-size:1.2rem;font-weight:800;margin:0 auto 20px
+    }
+    .step-card h3{font-size:1.1rem;margin-bottom:8px}
+    .step-card p{color:var(--text2);font-size:.9rem;max-width:280px;margin:0 auto}
+    .step-line{
+      position:absolute;top:64px;right:-32px;width:64px;height:1px;
+      background:linear-gradient(90deg,var(--border),transparent)
+    }
+    .step-card:last-child .step-line{display:none}
+
+    /* Social proof / logo cloud */
+    .logo-cloud{
+      display:flex;justify-content:center;align-items:center;gap:48px;flex-wrap:wrap;
+      padding:24px 0;opacity:.4
+    }
+    .logo-cloud span{
+      font-size:1.1rem;font-weight:700;letter-spacing:-.5px;color:var(--text2);
+      white-space:nowrap
+    }
+
+    /* Testimonials */
+    .testimonials-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:20px
+    }
+    .testimonial-card{
+      background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+      padding:28px;position:relative
+    }
+    .testimonial-card::before{
+      content:'"';position:absolute;top:16px;right:20px;
+      font-size:3rem;color:var(--accent);opacity:.3;line-height:1;font-weight:800
+    }
+    .testimonial-card .text{color:var(--text2);font-size:.9rem;line-height:1.7;margin-bottom:16px}
+    .testimonial-card .author{font-size:.85rem;font-weight:600}
+    .testimonial-card .role{font-size:.78rem;color:var(--text2)}
+
+    /* Pricing */
+    .pricing-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start
+    }
+    .pricing-card{
+      background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+      padding:40px 28px;transition:all .3s;position:relative
+    }
+    .pricing-card.featured{
+      border-color:var(--accent);translate:0 -8px
+    }
+    .pricing-card.featured::before{
+      content:'Most Popular';position:absolute;top:-12px;left:50%;translate:-50% 0;
+      padding:4px 16px;border-radius:100px;background:var(--accent);color:#fff;
+      font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px
+    }
+    .pricing-card:hover{border-color:var(--accent)}
+    .pricing-card .plan{font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--text2);margin-bottom:16px}
+    .pricing-card .price{font-size:2.6rem;font-weight:800;letter-spacing:-1px;margin-bottom:4px}
+    .pricing-card .price span{font-size:1rem;font-weight:400;color:var(--text2)}
+    .pricing-card .desc{color:var(--text2);font-size:.85rem;margin-bottom:24px}
+    .pricing-card ul{list-style:none}
+    .pricing-card li{
+      padding:8px 0;font-size:.85rem;border-top:1px solid var(--border);
+      display:flex;align-items:center;gap:10px
+    }
+    .pricing-card li::before{content:'✓';color:var(--green);font-weight:700}
+    .pricing-card .btn-primary,.pricing-card .btn-secondary{margin-top:24px;text-align:center;width:100%}
+
+    /* CTA */
+    .cta-section{
+      text-align:center;padding:100px 24px;
+      position:relative;overflow:hidden
+    }
+    .cta-section::before{
+      content:'';position:absolute;bottom:-50%;left:50%;translate:-50% 0;
+      width:700px;height:700px;background:radial-gradient(circle,rgba(0,206,201,.08) 0%,transparent 70%);
+      pointer-events:none
+    }
+    .cta-section h2{font-size:2.6rem;max-width:600px;margin:0 auto 16px}
+    .cta-section p{color:var(--text2);max-width:480px;margin:0 auto 36px;font-size:1.05rem}
+
+    /* Transaction table */
+    .table-section{
+      background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+      overflow:hidden;max-width:960px;margin:0 auto;
+    }
+    .table-header{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:16px 24px;border-bottom:1px solid var(--border)
+    }
+    .table-header h3{font-size:.95rem;font-weight:600}
+    .table-header .dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;margin-right:8px}
+    .table-header a{color:var(--accent);font-size:.85rem;text-decoration:none}
+    table{width:100%;border-collapse:collapse}
+    th{
+      padding:12px 24px;text-align:left;font-size:.75rem;text-transform:uppercase;
+      letter-spacing:.5px;color:var(--text2);font-weight:500;
+      border-bottom:1px solid var(--border);background:var(--surface2)
+    }
+    td{
+      padding:14px 24px;font-size:.88rem;border-bottom:1px solid var(--border)
+    }
+    tr:last-child td{border:none}
+    .status{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:3px 10px;border-radius:100px;font-size:.78rem;font-weight:500
+    }
+    .status.success{background:rgba(0,184,148,.15);color:var(--green)}
+    .status.pending{background:rgba(253,203,110,.15);color:#fdcb6e}
+    .status.failed{background:rgba(255,107,107,.15);color:var(--red)}
+
+    /* Footer */
+    footer{
+      border-top:1px solid var(--border);padding:48px 24px 32px
+    }
+    .footer-grid{
+      display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;
+      max-width:1200px;margin:0 auto
+    }
+    footer .logo{font-size:1.1rem;margin-bottom:8px}
+    footer p{color:var(--text2);font-size:.85rem;max-width:280px}
+    footer h4{font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--text2);margin-bottom:12px}
+    footer a{display:block;color:var(--text2);text-decoration:none;font-size:.88rem;margin-bottom:8px;transition:color .2s}
+    footer a:hover{color:var(--text)}
+    .copyright{
+      text-align:center;padding:24px 24px 0;
+      color:var(--text2);font-size:.8rem;max-width:1200px;margin:0 auto
+    }
+
+    /* Scroll reveal */
+    .reveal{opacity:0;translate:0 30px;transition:all .6s ease}
+    .reveal.visible{opacity:1;translate:0}
+
+    /* Mobile */
+    @media(max-width:768px){
+      .hero h1{font-size:2.2rem}
+      .metrics{grid-template-columns:repeat(2,1fr)}
+      .features-grid{grid-template-columns:1fr}
+      .steps-grid{grid-template-columns:1fr}
+      .pricing-grid{grid-template-columns:1fr;max-width:400px;margin:0 auto}
+      .pricing-card.featured{translate:0}
+      .testimonials-grid{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+      .nav-links .desktop-only{display:none}
+      .step-line{display:none}
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Transact<span>Flow</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#demo">Live Demo</a></li>
+      <li class="desktop-only"><a href="#pricing">Pricing</a></li>
+      <li class="desktop-only"><a href="#" class="nav-cta">Get Started</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMobile()" aria-label="Menu">☰</button>
+  </nav>
+
+  <div class="mobile-overlay" id="mobileOverlay">
+    <a href="#features" onclick="toggleMobile()">Features</a>
+    <a href="#how-it-works" onclick="toggleMobile()">How It Works</a>
+    <a href="#demo" onclick="toggleMobile()">Live Demo</a>
+    <a href="#pricing" onclick="toggleMobile()">Pricing</a>
+    <a href="#" class="nav-cta" onclick="toggleMobile()">Get Started</a>
+  </div>
+
+  <section class="hero">
+    <div class="hero-badge"><span></span> Live — processing 12.4k transactions/min</div>
+    <h1>Real-Time Transaction<br><span>Monitoring & Analytics</span></h1>
+    <p>Track, analyze, and reconcile every transaction in real time. Get instant visibility into your payment flow with actionable insights.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">Start Free Trial</a>
+      <a href="#demo" class="btn-secondary">Watch Demo →</a>
+    </div>
+    <div class="ticker">
+      <div class="ticker-label"><span></span> LIVE TRANSACTIONS</div>
+      <div class="ticker-row" id="ticker">
+        <span class="ticker-item"><span class="amount up">+$2,430.50</span> <span class="ref">txn_8f2k</span></span>
+        <span class="ticker-item"><span class="amount up">+$890.00</span> <span class="ref">txn_3a1j</span></span>
+        <span class="ticker-item"><span class="amount down">-$1,205.75</span> <span class="ref">txn_9c4m</span></span>
+        <span class="ticker-item"><span class="amount up">+$3,612.20</span> <span class="ref">txn_2b7p</span></span>
+        <span class="ticker-item"><span class="amount down">-$540.00</span> <span class="ref">txn_5d9r</span></span>
+        <span class="ticker-item"><span class="amount up">+$7,891.30</span> <span class="ref">txn_1e3s</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:0 24px 60px" class="reveal">
+    <div class="metrics">
+      <div class="metric-box"><div class="number" style="color:var(--accent)">$24.8M</div><div class="label">Total Processed</div></div>
+      <div class="metric-box"><div class="number" style="color:var(--accent2)">99.97%</div><div class="label">Uptime</div></div>
+      <div class="metric-box"><div class="number" style="color:var(--green)">12.4K</div><div class="label">Txns / Minute</div></div>
+      <div class="metric-box"><div class="number" style="color:var(--accent)">2.3s</div><div class="label">Avg. Settlement</div></div>
+    </div>
+  </section>
+
+  <!-- Logo Cloud -->
+  <section style="padding:0 24px 60px" class="reveal">
+    <p style="text-align:center;font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--text2);margin-bottom:24px">Trusted by leading payment teams</p>
+    <div class="logo-cloud">
+      <span>Stripe</span>
+      <span>Shopify</span>
+      <span>Adyen</span>
+      <span>Square</span>
+      <span>Braintree</span>
+    </div>
+  </section>
+
+  <section class="section" id="features" style="padding-top:40px">
+    <div class="container">
+      <span class="section-label reveal">Features</span>
+      <h2 class="reveal">Everything you need to monitor transactions</h2>
+      <p class="section-lead reveal">Real-time dashboards, fraud detection, reconciliation, and team collaboration — all in one platform.</p>
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">🔍</div>
+          <h3>Live Transaction Feed</h3>
+          <p>Every transaction appears in real time with full details — amount, status, method, and metadata.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">📊</div>
+          <h3>Smart Analytics</h3>
+          <p>Aggregated views by payment method, currency, region, and time period with drill-down capability.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🚨</div>
+          <h3>Instant Alerts</h3>
+          <p>Custom rules for chargebacks, failed payments, unusual spikes — get notified before it impacts revenue.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🛡️</div>
+          <h3>Fraud Detection</h3>
+          <p>ML-powered anomaly detection flags suspicious activity and blocks high-risk transactions in milliseconds.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🔄</div>
+          <h3>Auto-Reconciliation</h3>
+          <p>Match payments, refunds, and fees across all gateways automatically. Reduce manual work by 90%.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🔗</div>
+          <h3>API & Webhooks</h3>
+          <p>Integrate with your existing stack. REST API, webhooks, and native SDKs for every major platform.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
+    <div class="container" style="text-align:center">
+      <span class="section-label reveal">How It Works</span>
+      <h2 class="reveal">Go live in under 10 minutes</h2>
+      <p class="section-lead reveal" style="margin:0 auto 48px">Connect your payment provider, configure your rules, and start monitoring. No engineering team required.</p>
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <div class="step-line"></div>
+          <h3>Connect Your Gateway</h3>
+          <p>One-click integration with Stripe, Shopify Pay, Adyen, Square, and 20+ providers.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-line"></div>
+          <h3>Configure Rules</h3>
+          <p>Set alert thresholds, fraud filters, and reconciliation rules in a visual dashboard.</p>
+        </div>
+        <div class="step-card reveal">
+          <h3>Monitor in Real Time</h3>
+          <p>Live feed, analytics, and alerts start flowing immediately. No manual sync required.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="demo">
+    <div class="container">
+      <span class="section-label reveal">Live Preview</span>
+      <h2 class="reveal">See transactions as they happen</h2>
+      <p class="section-lead reveal">Real data from real merchants. Every row is a live transaction being processed in real time.</p>
+      <div class="table-section reveal">
+        <div class="table-header">
+          <h3><span class="dot"></span> Live Transaction Feed</h3>
+          <a href="#">View all →</a>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Transaction</th><th>Amount</th><th>Method</th><th>Status</th><th>Time</th></tr>
+          </thead>
+          <tbody id="txn-table">
+            <tr><td>txn_8f2k1a</td><td style="color:var(--green);font-weight:600">+$2,430.50</td><td>Visa **** 4452</td><td><span class="status success">Completed</span></td><td>Just now</td></tr>
+            <tr><td>txn_3a1j7b</td><td style="color:var(--green);font-weight:600">+$890.00</td><td>Mastercard **** 8912</td><td><span class="status success">Completed</span></td><td>12s ago</td></tr>
+            <tr><td>txn_9c4m2d</td><td style="color:var(--red);font-weight:600">-$1,205.75</td><td>ACH **** 0334</td><td><span class="status pending">Pending</span></td><td>24s ago</td></tr>
+            <tr><td>txn_2b7p5f</td><td style="color:var(--green);font-weight:600">+$3,612.20</td><td>Amex **** 1004</td><td><span class="status success">Completed</span></td><td>37s ago</td></tr>
+            <tr><td>txn_5d9r3h</td><td style="color:var(--red);font-weight:600">-$540.00</td><td>PayPal</td><td><span class="status failed">Failed</span></td><td>45s ago</td></tr>
+            <tr><td>txn_1e3s8k</td><td style="color:var(--green);font-weight:600">+$7,891.30</td><td>Wire Transfer</td><td><span class="status success">Completed</span></td><td>52s ago</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="testimonials">
+    <div class="container">
+      <span class="section-label reveal">Testimonials</span>
+      <h2 class="reveal">Trusted by payment teams worldwide</h2>
+      <p class="section-lead reveal">From fintech startups to enterprise merchants — teams rely on TransactFlow for transaction visibility.</p>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="text">"We reduced reconciliation time from 6 hours to 15 minutes. TransactFlow caught a fraud pattern we'd missed for months in the first week."</div>
+          <div class="author">Sarah Chen</div>
+          <div class="role">Head of Payments, Finova</div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="text">"The real-time alerting saved us $40K in chargebacks last quarter alone. Every payment team needs this."</div>
+          <div class="author">Marcus Rivera</div>
+          <div class="role">CTO, BoltPay</div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="text">"Setup took 8 minutes. We had live transaction data flowing from Stripe and Shopify before our coffee got cold."</div>
+          <div class="author">Aisha Patel</div>
+          <div class="role">Operations Lead, GoodBuy</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="container">
+      <span class="section-label reveal">Pricing</span>
+      <h2 class="reveal">Simple, transparent pricing</h2>
+      <p class="section-lead reveal">Start free, scale as you grow. No hidden fees, no long-term contracts.</p>
+      <div class="pricing-grid">
+        <div class="pricing-card reveal">
+          <div class="plan">Starter</div>
+          <div class="price">$0<span>/mo</span></div>
+          <div class="desc">For small teams getting started</div>
+          <ul>
+            <li>10,000 transactions/month</li>
+            <li>1 payment gateway</li>
+            <li>Basic analytics</li>
+            <li>Email alerts</li>
+            <li>7-day history</li>
+          </ul>
+          <a href="#" class="btn-secondary">Get Started</a>
+        </div>
+        <div class="pricing-card featured reveal">
+          <div class="plan">Professional</div>
+          <div class="price">$49<span>/mo</span></div>
+          <div class="desc">For growing payment teams</div>
+          <ul>
+            <li>100,000 transactions/month</li>
+            <li>Up to 5 gateways</li>
+            <li>Advanced analytics</li>
+            <li>SMS + email alerts</li>
+            <li>90-day history</li>
+            <li>Auto-reconciliation</li>
+            <li>API access</li>
+          </ul>
+          <a href="#" class="btn-primary">Start Free Trial</a>
+        </div>
+        <div class="pricing-card reveal">
+          <div class="plan">Enterprise</div>
+          <div class="price">$199<span>/mo</span></div>
+          <div class="desc">For high-volume merchants</div>
+          <ul>
+            <li>Unlimited transactions</li>
+            <li>Unlimited gateways</li>
+            <li>Custom analytics</li>
+            <li>Priority support</li>
+            <li>Unlimited history</li>
+            <li>Fraud detection ML</li>
+            <li>SSO & RBAC</li>
+            <li>Dedicated account manager</li>
+          </ul>
+          <a href="#" class="btn-secondary">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section" id="contact">
+    <h2 class="reveal">Start monitoring your transactions in minutes</h2>
+    <p class="reveal">No credit card required. Free tier includes 10,000 transactions/month with full feature access.</p>
+    <div class="hero-actions reveal">
+      <a href="#" class="btn-primary">Start Free Trial</a>
+      <a href="#" class="btn-secondary">Talk to Sales →</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="logo">Transact<span>Flow</span></div>
+        <p>Real-time transaction monitoring and analytics for modern payment teams.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="#">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#">Integrations</a>
+        <a href="#">Changelog</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Security</a>
+        <a href="#">GDPR</a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 TransactFlow. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    function toggleMobile() {
+      const overlay = document.getElementById('mobileOverlay');
+      overlay.style.display = overlay.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') });
+    }, { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Live transaction feed
+    const names = ['8f2k1a','3a1j7b','9c4m2d','2b7p5f','5d9r3h','1e3s8k','4g6t2n','7h2w9p','0j9q4r','6k1x3v'];
+    const methods = ['Visa **** 4452','Mastercard **** 8912','ACH **** 0334','Amex **** 1004','PayPal','Wire Transfer','Visa **** 7731','Discover **** 5621','Apple Pay','ACH **** 2109'];
+    const statuses = ['success','success','pending','success','failed','success','success','pending','success','success'];
+    const statusLabels = ['Completed','Completed','Pending','Completed','Failed','Completed','Completed','Pending','Completed','Completed'];
+    let idx = 6;
+
+    setInterval(() => {
+      const isUp = Math.random() > 0.3;
+      const sign = isUp ? '+' : '-';
+      const amt = (Math.random() * 8000 + 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      const color = isUp ? 'var(--green)' : 'var(--red)';
+      const i = idx % 10;
+      const row = `<tr><td>txn_${names[i]}</td><td style="color:${color};font-weight:600">${sign}$${amt}</td><td>${methods[i]}</td><td><span class="status ${statuses[i]}">${statusLabels[i]}</span></td><td>Just now</td></tr>`;
+      document.querySelector('#txn-table').insertAdjacentHTML('afterbegin', row);
+      const rows = document.querySelectorAll('#txn-table tr');
+      if (rows.length > 8) rows[rows.length - 1].remove();
+      idx++;
+    }, 4000);
+  </script>
+
+</body>
+</html>
